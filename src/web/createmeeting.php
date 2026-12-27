@@ -2,7 +2,7 @@
 
 
 date_default_timezone_set("Asia/Hong_Kong");
-include $_SERVER["DOCUMENT_ROOT"] . "/testwsqlnew/conn/conn.php";
+include $_SERVER["DOCUMENT_ROOT"] . "/conn/conn.php";
 
 require 'vendor/autoload.php';
 

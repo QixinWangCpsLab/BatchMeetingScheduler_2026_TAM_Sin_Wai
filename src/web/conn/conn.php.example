@@ -1,0 +1,11 @@
+<?php
+$db_hostname = "exp.com";
+$db_username = "exp";
+$db_password = "pw";
+$db_name = "testwsqlnew";
+$db_port     = 4000;
+$ssl_ca = __DIR__ . 'exp.pem';
+$conn = mysqli_init(); $conn->ssl_set(NULL, NULL, $ssl_ca, NULL, NULL);
+$conn->real_connect($db_hostname, $db_username, $db_password, $db_name, $db_port, NULL, MYSQLI_CLIENT_SSL);
+$conn->set_charset("exp");
+

@@ -1,9 +1,9 @@
-DROP Table `exam`;
-DROP Table `preference`;
-DROP Table `StudentExamMatch`;
-DROP Table `MeetingTimeslots`;
-DROP Table `MeetingDate`;
-DROP Table `result`;
+DROP TABLE IF EXISTS `exam`;
+DROP TABLE IF EXISTS `preference`;
+DROP TABLE IF EXISTS `StudentExamMatch`;
+DROP TABLE IF EXISTS `MeetingTimeslots`;
+DROP TABLE IF EXISTS `MeetingDate`;
+DROP TABLE IF EXISTS `result`;
 
 CREATE DATABASE testwsqlnew;
 USE testwsqlnew;

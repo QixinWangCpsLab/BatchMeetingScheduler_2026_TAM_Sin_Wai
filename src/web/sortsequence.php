@@ -1,6 +1,6 @@
 <?php
     date_default_timezone_set("Asia/Hong_Kong");
-    include $_SERVER["DOCUMENT_ROOT"] . "/testwsqlnew/conn/conn.php";
+    include $_SERVER["DOCUMENT_ROOT"] . "/conn/conn.php";
     
     require 'vendor/autoload.php';
     $countstmt = $conn->prepare("SELECT COUNT(*) as Count FROM `preference` WHERE `examid` = ? AND `studentid` = ? ");

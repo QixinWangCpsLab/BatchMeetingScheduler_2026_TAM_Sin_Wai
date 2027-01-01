@@ -1,7 +1,8 @@
 <?php
 date_default_timezone_set("Asia/Hong_Kong");
-include $_SERVER["DOCUMENT_ROOT"] . "/conn/conn.php";
-require 'vendor/autoload.php';
+include __DIR__ . "/conn/conn.php"; 
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+require __DIR__ . '/vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;

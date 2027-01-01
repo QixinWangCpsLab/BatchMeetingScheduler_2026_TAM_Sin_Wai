@@ -206,13 +206,22 @@
     const form = document.getElementById("register");
     const errorElement = document.getElementById("error");
     const duration = document.getElementById("duration");
+    const dateCount = document.getElementById("daycount");
     var starttime = document.getElementById("day1startime[]");
     var endtime = document.getElementById("day1endtime[]");
 
+    const submitBtn = form.querySelector('[type="submit"]');
+    form.addEventListener("change", () => {
+      if (submitBtn) submitBtn.disabled = false;
+    })
     form.addEventListener("submit",(e)=>{
       let message =[];
-      
-      
+      errorElement.innerHTML = "";
+
+      if (date.value > dateCount.value || date.value <= 0){
+        message.push("Preferred days cannot be zero or more then the Meeting day.");
+      }
+
       if (date.value <= 0){
         message.push("Date cannot be zero");
       }
@@ -228,6 +237,7 @@
         //alert(starttime.value);
       }
       
+      if (submitBtn) submitBtn.disabled = true;
     })
 
     

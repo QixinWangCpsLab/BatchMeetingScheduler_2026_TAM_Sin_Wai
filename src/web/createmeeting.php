@@ -2,7 +2,8 @@
 
 
 date_default_timezone_set("Asia/Hong_Kong");
-include $_SERVER["DOCUMENT_ROOT"] . "/conn/conn.php";
+include __Dir__ . "/conn/conn.php"; 
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 require 'vendor/autoload.php';
 

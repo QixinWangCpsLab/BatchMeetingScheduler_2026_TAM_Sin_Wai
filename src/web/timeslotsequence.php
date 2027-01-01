@@ -1,6 +1,6 @@
 <?php
 date_default_timezone_set("Asia/Hong_Kong");
-include $_SERVER["DOCUMENT_ROOT"] . "/conn/conn.php";
+include __DIR__ . "/conn/conn.php"; 
 
 
     if (isset($_POST["updated"])){

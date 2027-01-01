@@ -3,7 +3,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 date_default_timezone_set("Asia/Hong_Kong");
-include $_SERVER["DOCUMENT_ROOT"] . "/conn/conn.php";
+include __DIR__ . "/conn/conn.php"; 
 $stmt = $conn->prepare("SELECT * FROM `exam` WHERE `examid` = ?");
 $stmt->bind_param("s" , $_POST['examid']);
 $stmt->execute();

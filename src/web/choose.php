@@ -421,7 +421,7 @@ $stmt->close();
             var select = sid.replace("choose", "");
             var thisselect = parseInt(select);
             $("#choose"+(parseInt(thisselect)+1)).prop( "disabled", false );
-            $("#choose"+(parseInt(thisselect))).prop( "disabled", true );
+            // $("#choose"+(parseInt(thisselect))).prop( "disabled", true );
         }
         
     });
@@ -486,11 +486,13 @@ $stmt->close();
         }
 
         $("#date"+(DateSelect+1)).prop( "disabled", false );
-        $("#date"+(DateSelect)).prop( "disabled", true );
+        // $("#date"+(DateSelect)).prop( "disabled", true );
     });
     
     //}
-
+$(".date").each(function () {
+    if ($(this).val()) $(this).trigger("change");
+});
 
 });
 /*

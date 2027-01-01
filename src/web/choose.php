@@ -325,7 +325,8 @@ $stmt->close();
     var timestamp;
     var deadline = "<?php echo $mt_deadline ?>";
     var validation = 0;
-
+    var savedChoices = <?php echo json_encode( $outputtemp, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT ); ?>;
+    var prefillOK = {};
     //var remaintimeslots= $.extend( true, [], timeslots );
     //$(".form-select").prop( "disabled", true );
     //$(".date1").prop( "disabled", false );
@@ -462,20 +463,27 @@ $stmt->close();
                         var select = sid.replace("choose", "");
                         var thisselect = parseInt(select);
                         var counter = thisselect;
-
+                       
                         console.log(sid);
                         console.log(thisselect);
                         
                         if (slotchosenvalue!=''){
                             console.log(slotchosenvalue);
                             for (counter; counter <= slotchoosenum* DateSelect; counter++){
-                            $("#choose"+counter+" option[value='"+slotchosenvalue+"']").hide();
-                                }
+                                $("#choose"+counter+" option[value='"+slotchosenvalue+"']").hide();
+                            }
                         }
-
-                    });
+                        
+                    });                    
                 }
 
+            var firstChoice = (DateSelect - 1) * slotchoosenum + 1;
+            var lastChoice = DateSelect * slotchoosenum;
+            for (var choiceNum = firstChoice; choiceNum <= lastChoice; choiceNum++) {
+                var savedSlotId = savedChoices[choiceNum];
+                if (savedSlotId !== undefined) $("#choose" + choiceNum).val(String(savedSlotId)).trigger("change");
+            }
+            
         }});
 
         if (dateid!=''){
@@ -490,9 +498,9 @@ $stmt->close();
     });
     
     //}
-$(".date").each(function () {
-    if ($(this).val()) $(this).trigger("change");
-});
+    $(".date").each(function () {
+        if ($(this).val()) $(this).trigger("change");
+    });
 
 });
 /*

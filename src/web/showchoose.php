@@ -35,6 +35,15 @@ if ($result->num_rows==1){
                 $mt_deadline = $row['deadline'];
                 //$mt_timeslots = json_decode($row['timeslots'], true);
                 //$mt_choicenum = $row['choicenum'];
+    
+                    $emptystmt = $conn->prepare("SELECT * FROM `preference` WHERE `examid` = ? AND `studentid` = ?");
+                    $emptystmt->bind_param("ss" , $_POST['code'],$_POST['studentid'] );
+                    $emptystmt->execute();
+                    $emptyresult = $emptystmt->get_result();
+                    if($emptyresult->num_rows==0){
+                        require __DIR__ . "/choose.php";
+                        exit;
+                    }
 
                 $stmt->free_result();
                 $stmt->close();     
@@ -58,12 +67,12 @@ if ($result->num_rows==1){
             <?php
         }
     }
-        
-    
+ 
 }else{
     header('Location: index.html');
 
 }
+
 
 
 
@@ -95,7 +104,14 @@ if ($result->num_rows==1){
                 <h1 class="mb-4 text-poly">The following is your choose</h1>
 
                 <div class="alert alert-danger" role="alert">
-                    If you want to update your choose, click this <a href="studentinput.html">link</a>
+                    If you want to update your choose, click this 
+                    <form class="d-inline" action="choose.php" method="post">
+                        <input type="hidden" name="code" value="<?php echo htmlspecialchars($_POST['code'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <input type="hidden" name="studentid" value="<?php echo htmlspecialchars($_POST['studentid'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <input type="hidden" name="stupassword" value="<?php echo htmlspecialchars($_POST['stupassword'], ENT_QUOTES, 'UTF-8'); ?>">
+                        <button type="submit" class="btn btn-poly fw-bold text-white" >Edit</button>
+                    </form>         
+                    <!-- <a href="choose.php">link</a> -->
                 </div>
 
 

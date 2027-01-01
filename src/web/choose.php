@@ -79,6 +79,33 @@ if ($result->num_rows==1){
     <?php
 }
 
+    $loadstmt = $conn->prepare("SELECT preference.timeslotid, preference.priority, meetingtimeslots.dateid 
+                                FROM `preference` JOIN `meetingtimeslots` 
+                                ON meetingtimeslots.examid = preference.examid AND meetingtimeslots.timeslotid = preference.timeslotid
+                                WHERE preference.examid = ? AND preference.studentid = ? ORDER BY preference.priority");
+    $loadstmt->bind_param("ss" , $_POST['code'],$_POST['studentid'] );
+    $loadstmt->execute();
+    $loadresult = $loadstmt->get_result();
+
+    $DateOrder = [];
+    $SlotsByDate = [];
+    $outputtemp = [];
+    while($save = $loadresult -> fetch_assoc()){
+        $DateID = (string)$save["dateid"];
+        if(!isset($SlotsByDate[$DateID])){
+            $SlotsByDate[$DateID] = [];
+            $DateOrder[] = $DateID;
+        }
+        $SlotsByDate[$DateID][] = $save["timeslotid"];
+    }
+    foreach ($DateOrder as $datenum => $DateId) {
+        foreach ($SlotsByDate[$DateId] as $slotnum => $slotId) {
+            $choiceNumber = $datenum * $mt_slotchoicenum + $slotnum + 1;
+            $outputtemp[$choiceNumber] = $slotId;
+        }
+    }
+
+
 $stmt->free_result();
 $stmt->close();
 
@@ -219,7 +246,9 @@ $stmt->close();
 
                                         if ($valid == 0){
                                         ?>
-                                        <option value="<?php echo $Drow['dateid']?>"> <?php echo $Drow['date']?> </option>;
+                                        <option value="<?php echo $Drow['dateid']?>"
+                                            <?php echo ((string)$Drow['dateid'] == (isset($DateOrder[$x - 1]) ? $DateOrder[$x - 1] : '')) ? 'selected' : ''; ?>>
+                                            <?php echo $Drow['date']?> </option>;
                                         <?php
                                         }
                                         
